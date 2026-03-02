@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Slider Basket</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    text-align:center;
+}
+
+/* container général */
+.slider-container{
+    width:300px;              
+    overflow:hidden;
+    margin:auto;
+    border:1px solid #ccc;
+    padding:10px;
+}
+
+
+.slide{
+    display:flex;
+    transition: transform 0.5s ease;  
+}
+
+
+.slide img{
+    min-width:100%;           
+    animation: jump 1s infinite;
+}
+
+/* animation qui fait "sauter" les images */
+@keyframes jump{
+    0%{ transform: translateY(0); }
+    50%{ transform: translateY(-10px); }
+    100%{ transform: translateY(0); }
+}
+
+/* boutons */
+.buttons{
+    margin-top:10px;
+}
+
+.buttons span{
+    display:inline-block;
+    width:25px;
+    height:25px;
+    line-height:25px;
+    border-radius:50%;
+    background:#2196F3;
+    color:white;
+    cursor:pointer;
+    margin:5px;
+}
+
+
+.buttons span.active{
+    background:#001f3f;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Choisis ta Basket !</h2>
+
+<div class="slider-container">
+    <div class="slide" id="slide">
+
+        
+        <img src="https://raw.githubusercontent.com/baderbbm/testhtml/c717d0997e5267e3d490bfcca5e9b0c440d1b188/basket1.jpg" alt="Basket 1">
+        <img src="https://raw.githubusercontent.com/baderbbm/testhtml/c717d0997e5267e3d490bfcca5e9b0c440d1b188/basket2.jpg" alt="Basket 2">
+        <img src="https://raw.githubusercontent.com/baderbbm/testhtml/c717d0997e5267e3d490bfcca5e9b0c440d1b188/basket3.jpg" alt="Basket 3">
+        <img src="https://raw.githubusercontent.com/baderbbm/testhtml/c717d0997e5267e3d490bfcca5e9b0c440d1b188/basket4.jpg" alt="Basket 4">
+
+    </div>
+</div>
+
+<div class="buttons">
+    <span class="active" onclick="changeSlide(0)">1</span>
+    <span onclick="changeSlide(1)">2</span>
+    <span onclick="changeSlide(2)">3</span>
+    <span onclick="changeSlide(3)">4</span>
+</div>
+
+<script>
+
+function changeSlide(index){
+    const slide = document.getElementById("slide");
+    slide.style.transform = "translateX(-" + (index * 300) + "px)";
+    // basculer la classe active sur le bouton cliqué
+    const buttons = document.querySelectorAll('.buttons span');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    if(buttons[index]) buttons[index].classList.add('active');
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+<!--
+1) Le code à l’intérieur de @keyframes jump :
+
+@keyframes jump{
+    0%{ transform: translateY(0); }
+    50%{ transform: translateY(-10px); }
+    100%{ transform: translateY(0); }
+}
+
+Explication :
+Cette animation CSS s’appelle "jump".
+- 0% : l’image est dans sa position normale.
+- 50% : l’image monte de 10px vers le haut.
+- 100% : l’image revient à sa position initiale.
+
+translateY(-10px) signifie déplacement vertical vers le haut.
+Si on écrit : animation: jump 2s infinite;
+→ L’animation dure 2 secondes et se répète à l’infini.
+
+
+-------
+2) Le code de la fonction changeSlide :
+
+function changeSlide(index){
+    slide.style.transform = "translateX(-" + (index * 300) + "px)";
+}
+
+Explication :
+La fonction changeSlide permet de déplacer le slider horizontalement.
+
+- index représente le numéro de l’image sélectionnée (0, 1, 2, 3).
+- On calcule la distance de déplacement avec :
+
+    distance = index × largeur_image
+
+Exemple :
+index = 1  →  1 × 300 = 300px
+index = 2  →  2 × 300 = 600px
+
+On utilise translateX avec une valeur négative
+pour déplacer le slide vers la gauche.
+
+------------------
+
+3) Le lien entre :
+
+- 300 dans changeSlide
+- width: 300px; dans .slider-container
+- min-width: 100%; dans .slide img
+
+Explication :
+
+.slider-container{
+    width:300px;
+}
+
+→ Le conteneur du slider a une largeur fixe de 300px.
+
+.slide img{
+    min-width:100%;
+}
+
+→ Chaque image prend 100% de la largeur du container.
+Donc : 100% = 300px.
+
+Dans JavaScript :
+index * 300
+
+→ On utilise 300 car chaque image a une largeur de 300px.
+
+Conclusion :
+La valeur 300 doit correspondre à la largeur réelle
+d’une image affichée.
+
+Si on change la largeur du container (ex: 400px),
+il faut aussi changer la valeur 300 dans JavaScript,
+sinon le slider ne fonctionnera pas correctement.
+
+
+
+
+-->
